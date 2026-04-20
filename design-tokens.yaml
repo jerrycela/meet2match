@@ -1,0 +1,76 @@
+# G-EIGHT 遊戲展 — Design System Tokens
+# Source: https://geight.io/
+# Purpose: Frontend design reference for Meet2Match matchmaking system
+
+brand:
+  name: "G-EIGHT"
+  full_name: "G-EIGHT 遊戲展"
+  tagline: "GAMERS ENTERTAINMENT INDIE GAME GATHERING GEIGHT TAIWAN"
+  logo_style: "horizontal lockup — mechanical circle-cluster icon + wordmark"
+  logo_url: "https://geight.io/wp-content/uploads/2025/03/G8-ver-black.png"
+
+colors:
+  background: "#CC9073"        # terracotta — dominant body bg
+  surface: "#FFFFFF"           # white — cards, nav pill
+  surface_border: "#000000"    # hard black border on all surfaces
+  primary: "#684238"           # deep brown — primary button bg
+  primary_light: "#F4D6BD"     # warm peach — accent lines, dividers
+  accent_navy: "#00203D"       # deep navy — section header banners
+  text_primary: "#000000"
+  text_secondary: "#333333"
+  text_on_dark: "#FFFFFF"
+  hover_heading: "#5E3A00"     # dark mahogany
+  link_cta: "#2EA3F2"          # sky blue — outline CTA
+  disabled: "#EEEEEE"
+
+typography:
+  heading_font: "Montserrat"
+  body_font: "Work Sans"
+  heading_weight_display: 900
+  heading_weight_content: 500
+  body_weight: 400
+  body_size: "18px"
+  body_line_height: "27px"
+  heading_transform: "uppercase"
+  nav_decorator: "//"          # suffix on nav items
+
+borders:
+  width: "4px"
+  style: "solid"
+  color: "#000000"
+  radius_pill: "50px"
+  radius_card: "30px"
+  radius_nav: "40px"
+
+spacing:
+  page_margin: "67px"
+  nav_padding: "60px"
+
+components:
+  nav: "floating pill bar, white fill, 4px black border, sticky on scroll"
+  card: "white fill, 4px black border, 30px radius, no shadow"
+  button_primary:
+    bg: "#684238"
+    border: "4px solid #000000"
+    radius: "50px"
+    text: "#000000"
+  button_dark:
+    bg: "#000000"
+    text: "#FFFFFF"
+    radius: "50px"
+  button_outline:
+    bg: "transparent"
+    border_color: "#2EA3F2"
+    text: "#2EA3F2"
+
+animation:
+  scroll_in: "fade + slideUp, 1s ease-in-out"
+  nav_sticky: "transparent -> white pill on scroll"
+  accordion: "height 0.3s ease-out"
+
+visual_style:
+  illustration: "pixel art (8-bit/16-bit retro)"
+  borders: "hard black outlines — signature element"
+  shadows: "none — flat design"
+  mood: "warm retro indie — terracotta + black + pixel art"
+  comparable_to: "Tokyo Game Show approachability + IndieCade DIY aesthetic + Taiwanese warmth"

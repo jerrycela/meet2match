@@ -1,0 +1,27 @@
+task: "G-EIGHT 商務媒合系統"
+status: active
+blocked_by: ""
+completed:
+  - "MeetToMatch 參考平台研究完成（競品分析、功能拆解、弱點識別）"
+  - "G-EIGHT 官網設計風格擷取，產出 design-tokens.yaml"
+  - "14 頁 HTML 提案簡報（proposal.html）— 品牌視覺完全沿用 G8 風格"
+  - "簡報視覺修復：標題字級溢出、text-stroke 描邊、timeline 卡片頂部渲染"
+next_actions:
+  - "用戶確認提案簡報內容後，進入正式計畫階段"
+  - "定義 Prisma Schema / SQL DDL（Users, Companies, Availability, Meetings, Locations）"
+  - "建立 Next.js + Supabase 專案骨架"
+  - "實作排程衝突檢查的 pure function（核心引擎）"
+artifacts:
+  files:
+    - "/Users/admin/meet2match/design-tokens.yaml"
+    - "/Users/admin/meet2match/proposal.html"
+  external: []
+key_decisions:
+  - "技術架構：Next.js App Router + Tailwind + Shadcn/UI + Supabase + n8n + Claude API"
+  - "前端視覺完全沿用 G8 品牌（陶土暖色 #CC9073 + 粗黑邊框 + Montserrat/Work Sans）"
+  - "支援實體（會議空間選擇）+ 線上（Google Meet）雙模式"
+  - "分級存取：持有參展資格的廠商才能被列入媒合清單"
+  - "展前 2-3 個月開放，預估 500+ 家廠商、每家 2-3 人登入"
+  - "timeline 卡片頂部裝飾改用 border-top 取代 ::before 偽元素，避免圓角渲染瑕疵"
+resume_trigger: "繼續 meet2match / G8 媒合系統 / 開始做 schema"
+session_date: "2026-04-16"

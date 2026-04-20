@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-EIGHT 商務媒合系統 // 提案簡報</title>
+
+    <!-- Google Fonts: Montserrat + Work Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES — G-EIGHT BRAND TOKENS
+           =========================================== */
+        :root {
+            /* G-EIGHT Colors */
+            --bg-terracotta: #CC9073;
+            --surface-white: #FFFFFF;
+            --border-black: #000000;
+            --primary-brown: #684238;
+            --peach-accent: #F4D6BD;
+            --navy-dark: #00203D;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --text-on-dark: #FFFFFF;
+            --sky-blue: #2EA3F2;
+            --hover-mahogany: #5E3A00;
+
+            /* Typography */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Work Sans', sans-serif;
+
+            /* Borders */
+            --border: 4px solid #000000;
+            --border-radius-card: 30px;
+            --border-radius-nav: 40px;
+            --border-radius-pill: 50px;
+
+            /* Animation easing */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+            --duration-fast: 0.35s;
+        }
+
+        /* ===========================================
+           VIEWPORT-BASE.CSS — MANDATORY BASE STYLES
+           =========================================== */
+
+        /* 1. Lock html/body to viewport */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. Each slide = exact viewport height */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 3. Content container with flex for centering */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+
+        /* 4. ALL typography uses clamp() for responsive scaling */
+        :root {
+            --title-size: clamp(1.5rem, 5vw, 4rem);
+            --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+            --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+            --small-size: clamp(0.65rem, 1vw, 0.875rem);
+            --slide-padding: clamp(1rem, 4vw, 4rem);
+            --content-gap: clamp(0.5rem, 2vw, 2rem);
+            --element-gap: clamp(0.25rem, 1vw, 1rem);
+        }
+
+        /* 5. Cards/containers use viewport-relative max sizes */
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+
+        /* 6. Lists auto-scale with viewport */
+        .feature-list, .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+        }
+
+        .feature-list li, .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+
+        /* 7. Grids adapt to available space */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        /* 8. Images constrained to viewport */
+        img, .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* Short viewports (< 700px height) */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+
+        /* Very short viewports (< 600px height) */
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative {
+                display: none;
+            }
+        }
+
+        /* Extremely short (landscape phones, < 500px height) */
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        /* Narrow viewports (< 600px width) */
+        @media (max-width: 600px) {
+            :root {
+                --title-size: clamp(1.25rem, 7vw, 2.5rem);
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ===========================================
+           GLOBAL RESET & BASE
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-terracotta);
+            color: var(--text-primary);
+            overflow-y: scroll;
+        }
+
+        /* ===========================================
+           ANIMATIONS — REVEAL SYSTEM
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal,
+        .slide.visible .reveal-left,
+        .slide.visible .reveal-scale {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Stagger delays */
+        .reveal:nth-child(1), .reveal-left:nth-child(1), .reveal-scale:nth-child(1) { transition-delay: 0.05s; }
+        .reveal:nth-child(2), .reveal-left:nth-child(2), .reveal-scale:nth-child(2) { transition-delay: 0.15s; }
+        .reveal:nth-child(3), .reveal-left:nth-child(3), .reveal-scale:nth-child(3) { transition-delay: 0.25s; }
+        .reveal:nth-child(4), .reveal-left:nth-child(4), .reveal-scale:nth-child(4) { transition-delay: 0.35s; }
+        .reveal:nth-child(5), .reveal-scale:nth-child(5) { transition-delay: 0.45s; }
+        .reveal:nth-child(6) { transition-delay: 0.55s; }
+
+        .stagger-1 { transition-delay: 0.1s !important; }
+        .stagger-2 { transition-delay: 0.2s !important; }
+        .stagger-3 { transition-delay: 0.3s !important; }
+        .stagger-4 { transition-delay: 0.4s !important; }
+        .stagger-5 { transition-delay: 0.5s !important; }
+        .stagger-6 { transition-delay: 0.6s !important; }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary-brown);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.75rem, 2vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 999;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--border-black);
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .nav-dot.active {
+            background: var(--primary-brown);
+            transform: scale(1.3);
+        }
+
+        /* ===========================================
+           SLIDE NUMBER BADGE
+           =========================================== */
+        .slide-badge {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: var(--small-size);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--primary-brown);
+            opacity: 0.7;
+        }
+
+        /* ===========================================
+           DECORATIVE ELEMENTS — PIXEL ART INSPIRED
+           =========================================== */
+        .pixel-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-brown);
+            display: inline-block;
+        }
+
+        .pixel-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .deco-slash {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            color: var(--primary-brown);
+            opacity: 0.4;
+            font-size: clamp(3rem, 8vw, 8rem);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .corner-grid {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            opacity: 0.3;
+        }
+
+        .corner-grid-cell {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 1.5px solid var(--primary-brown);
+        }
+
+        .corner-grid-cell.filled {
+            background: var(--primary-brown);
+        }
+
+        .peach-bar {
+            height: 4px;
+            background: var(--peach-accent);
+            border-radius: 2px;
+        }
+
+        /* ===========================================
+           COMMON CARD COMPONENT
+           =========================================== */
+        .g8-card {
+            background: var(--surface-white);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.75rem, 2vw, 1.5rem);
+        }
+
+        .g8-card-navy {
+            background: var(--navy-dark);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.75rem, 2vw, 1.5rem);
+            color: var(--text-on-dark);
+        }
+
+        /* ===========================================
+           TYPOGRAPHY HELPERS
+           =========================================== */
+        .display-heading {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: var(--title-size);
+            text-transform: uppercase;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        .section-heading {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: var(--h2-size);
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .sub-heading {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--h3-size);
+            line-height: 1.2;
+        }
+
+        .body-text {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--body-size);
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .label-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        /* ===========================================
+           PILL / BUTTON
+           =========================================== */
+        .pill-tag {
+            display: inline-block;
+            background: var(--peach-accent);
+            border: var(--border);
+            border-radius: var(--border-radius-pill);
+            padding: 0.25em 0.85em;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .pill-tag-dark {
+            background: var(--primary-brown);
+            color: var(--text-on-dark);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            background: var(--primary-brown);
+            color: var(--text-on-dark);
+            border: var(--border);
+            border-radius: var(--border-radius-pill);
+            padding: 0.6em 1.5em;
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: var(--body-size);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* ===========================================
+           SECTION HEADER BANNER (navy)
+           =========================================== */
+        .section-banner {
+            background: var(--navy-dark);
+            color: var(--text-on-dark);
+            border: var(--border);
+            border-radius: var(--border-radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            padding: 0.35em 1.2em;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        /* ===========================================
+           SLIDE 1 — TITLE SLIDE
+           =========================================== */
+        .slide-title {
+            background: var(--bg-terracotta);
+        }
+
+        .title-main-block {
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-eyebrow {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--primary-brown);
+            margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        .title-g8 {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(2.5rem, 9vw, 7rem);
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .title-g8 .outline-text {
+            color: var(--primary-brown);
+        }
+
+        .title-subtitle {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(0.9rem, 2.5vw, 1.75rem);
+            color: var(--primary-brown);
+            margin-top: clamp(0.5rem, 1vw, 0.75rem);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .title-tagline {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            margin-top: clamp(0.5rem, 1vw, 0.75rem);
+            font-style: italic;
+        }
+
+        .title-date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            background: var(--surface-white);
+            border: var(--border);
+            border-radius: var(--border-radius-pill);
+            padding: 0.4em 1.2em;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .title-bg-slash {
+            position: absolute;
+            right: -2%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(8rem, 25vw, 22rem);
+            color: var(--primary-brown);
+            opacity: 0.08;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: -0.05em;
+        }
+
+        /* ===========================================
+           SLIDES 2–14 — BASE LAYOUT
+           =========================================== */
+        .slide-standard {
+            background: var(--bg-terracotta);
+        }
+
+        .slide-navy {
+            background: var(--navy-dark);
+        }
+
+        .slide-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: var(--slide-padding);
+            gap: var(--content-gap);
+            position: relative;
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .slide-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--content-gap);
+            overflow: hidden;
+        }
+
+        /* ===========================================
+           BULLET LIST ITEMS
+           =========================================== */
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(0.5rem, 1vw, 0.75rem);
+        }
+
+        .bullet-marker {
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-brown);
+            margin-top: 0.45em;
+        }
+
+        .bullet-marker-white {
+            background: var(--peach-accent);
+        }
+
+        /* ===========================================
+           TWO COLUMN LAYOUT
+           =========================================== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(0.75rem, 2vw, 1.5rem);
+        }
+
+        @media (max-width: 700px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===========================================
+           CHECK / CROSS ICONS (CSS)
+           =========================================== */
+        .check-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-brown);
+            border: 2px solid var(--border-black);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .check-icon::after {
+            content: '';
+            width: 10px;
+            height: 6px;
+            border-left: 2.5px solid white;
+            border-bottom: 2.5px solid white;
+            transform: rotate(-45deg) translateY(-1px);
+        }
+
+        .cross-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #eee;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #999;
+            flex-shrink: 0;
+        }
+
+        /* ===========================================
+           COMPARISON TABLE (Slide 11)
+           =========================================== */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+        }
+
+        .comp-table th {
+            background: var(--navy-dark);
+            color: var(--text-on-dark);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.6em 0.75em;
+            border: var(--border);
+            text-align: center;
+        }
+
+        .comp-table th:first-child {
+            text-align: left;
+            border-radius: 12px 0 0 0;
+        }
+
+        .comp-table th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .comp-table td {
+            padding: 0.5em 0.75em;
+            border: 2px solid var(--border-black);
+            text-align: center;
+            background: var(--surface-white);
+            vertical-align: middle;
+            font-size: var(--small-size);
+        }
+
+        .comp-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            font-family: var(--font-heading);
+            font-size: var(--small-size);
+        }
+
+        .comp-table td.highlight-col {
+            background: var(--peach-accent);
+            font-weight: 700;
+        }
+
+        .comp-table tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+        .comp-table tr:last-child td:last-child { border-radius: 0 0 12px 0; }
+
+        /* ===========================================
+           TIMELINE (Slide 12)
+           =========================================== */
+        .timeline {
+            display: flex;
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            align-items: stretch;
+        }
+
+        .timeline-phase {
+            flex: 1;
+            background: var(--surface-white);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(1.2rem, 2.5vw, 2rem);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.6rem, 1.2vh, 1rem);
+            position: relative;
+        }
+
+        .phase-1 { border-top: 8px solid #684238; }
+        .phase-2 { border-top: 8px solid #684238; }
+        .phase-3 { border-top: 8px solid #684238; }
+        .phase-4 { border-top: 8px solid #684238; }
+
+        .phase-number {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--primary-brown);
+            line-height: 1;
+        }
+
+        .phase-period {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(0.75rem, 1.2vw, 1rem);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        .phase-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(1rem, 1.8vw, 1.3rem);
+            line-height: 1.3;
+        }
+
+        .phase-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.4rem, 0.8vh, 0.7rem);
+        }
+
+        .phase-items li {
+            font-family: var(--font-body);
+            font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .phase-items li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--primary-brown);
+            flex-shrink: 0;
+            margin-top: 0.35em;
+        }
+
+        @media (max-width: 700px) {
+            .timeline {
+                flex-direction: column;
+            }
+        }
+
+        /* ===========================================
+           TECH ARCH BLOCKS (Slide 10)
+           =========================================== */
+        .arch-stack {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+        }
+
+        .arch-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+        }
+
+        .arch-block {
+            background: rgba(244, 214, 189, 0.12);
+            border: 2px solid rgba(244, 214, 189, 0.4);
+            border-radius: 16px;
+            padding: clamp(0.5rem, 1.2vw, 0.9rem);
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .arch-block-full {
+            grid-column: 1 / -1;
+        }
+
+        .arch-label {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--small-size);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--peach-accent);
+        }
+
+        .arch-value {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--body-size);
+            color: var(--text-on-dark);
+            line-height: 1.4;
+        }
+
+        .arch-value .tech-tag {
+            display: inline-block;
+            background: rgba(244, 214, 189, 0.2);
+            border: 1px solid rgba(244, 214, 189, 0.5);
+            border-radius: 20px;
+            padding: 0.15em 0.6em;
+            font-size: var(--small-size);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin: 0.15em;
+        }
+
+        /* ===========================================
+           FEATURE ICON BLOCKS
+           =========================================== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+            flex: 1;
+        }
+
+        .feature-block {
+            background: var(--surface-white);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.6rem, 1.5vw, 1rem);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-block-accent {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: var(--peach-accent);
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(0.75rem, 1.6vw, 1rem);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.4rem;
+        }
+
+        .feature-desc {
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===========================================
+           STATS / NUMBERS
+           =========================================== */
+        .stat-row {
+            display: flex;
+            gap: clamp(0.75rem, 2vw, 1.5rem);
+        }
+
+        .stat-block {
+            background: var(--surface-white);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.6rem, 1.5vw, 1rem);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: clamp(80px, 15vw, 130px);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            line-height: 1;
+            color: var(--primary-brown);
+        }
+
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        /* ===========================================
+           HIGHLIGHT BOX
+           =========================================== */
+        .highlight-box {
+            background: var(--peach-accent);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.6rem, 1.5vw, 1rem);
+        }
+
+        .highlight-box-navy {
+            background: var(--navy-dark);
+            color: var(--text-on-dark);
+            border: var(--border);
+            border-radius: var(--border-radius-card);
+            padding: clamp(0.6rem, 1.5vw, 1rem);
+        }
+
+        /* ===========================================
+           DECORATIVE CORNER ELEMENTS
+           =========================================== */
+        .deco-tr {
+            position: absolute;
+            top: clamp(0.5rem, 2vw, 1.5rem);
+            right: clamp(0.5rem, 2vw, 1.5rem);
+            z-index: 0;
+        }
+
+        .deco-br {
+            position: absolute;
+            bottom: clamp(0.5rem, 2vw, 1.5rem);
+            right: clamp(0.5rem, 2vw, 1.5rem);
+            z-index: 0;
+        }
+
+        .deco-bl {
+            position: absolute;
+            bottom: clamp(0.5rem, 2vw, 1.5rem);
+            left: clamp(0.5rem, 2vw, 1.5rem);
+            z-index: 0;
+        }
+
+        /* Pixel art square cluster */
+        .pixel-cluster {
+            display: grid;
+            grid-template-columns: repeat(5, 10px);
+            gap: 3px;
+            opacity: 0.25;
+        }
+
+        .pixel-cluster span {
+            width: 10px;
+            height: 10px;
+            background: var(--primary-brown);
+        }
+
+        .pixel-cluster span.empty { background: transparent; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots" id="navDots" aria-label="投影片導覽"></nav>
+
+    <!-- ============================================================
+         SLIDE 01 — TITLE
+         ============================================================ -->
+    <section class="slide slide-title" data-slide="0" aria-label="標題頁">
+        <div class="slide-inner" style="justify-content: center; gap: 0;">
+
+            <!-- Decorative background slash -->
+            <div class="title-bg-slash" aria-hidden="true">//</div>
+
+            <!-- Top corner pixel cluster -->
+            <div class="deco-tr decorative" aria-hidden="true">
+                <div class="pixel-cluster">
+                    <span></span><span class="empty"></span><span></span><span class="empty"></span><span></span>
+                    <span class="empty"></span><span></span><span class="empty"></span><span></span><span class="empty"></span>
+                    <span></span><span class="empty"></span><span></span><span class="empty"></span><span></span>
+                    <span class="empty"></span><span></span><span class="empty"></span><span class="empty"></span><span class="empty"></span>
+                    <span></span><span class="empty"></span><span></span><span class="empty"></span><span></span>
+                </div>
+            </div>
+
+            <!-- Main title block -->
+            <div class="title-main-block" style="max-width: min(85vw, 900px);">
+                <div class="title-eyebrow reveal">G-EIGHT 2025 // 商務提案</div>
+
+                <div class="reveal" style="margin-top: 0.3em;">
+                    <div class="title-g8">
+                        G-EIGHT<br>
+                        <span style="color: var(--primary-brown);">商務媒合</span><br>
+                        系統
+                    </div>
+                </div>
+
+                <div class="title-subtitle reveal">
+                    讓每一場會議，都從展前開始
+                </div>
+
+                <div class="title-tagline reveal">
+                    B2B Matchmaking Platform for G-EIGHT Gaming Exhibition
+                </div>
+
+                <div class="reveal" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: clamp(1rem, 2.5vw, 1.5rem);">
+                    <div class="title-date-pill">
+                        G-EIGHT 2025 // 12.12 - 12.14
+                    </div>
+                    <div style="display: flex; gap: 6px;" aria-hidden="true">
+                        <div class="pixel-dot"></div>
+                        <div class="pixel-dot" style="opacity: 0.5;"></div>
+                        <div class="pixel-dot" style="opacity: 0.25;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom decorative bar -->
+            <div style="position: absolute; bottom: clamp(1rem, 3vw, 2rem); left: var(--slide-padding); right: var(--slide-padding);">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="peach-bar" style="flex: 1;"></div>
+                    <div class="label-text" style="color: var(--primary-brown); opacity: 0.6; white-space: nowrap; font-size: var(--small-size);">01 //</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 02 — 現況與挑戰
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="1" aria-label="現況與挑戰">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">現況與挑戰</div>
+                </div>
+                <div class="slide-badge">02 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="max-width: 700px; font-size: clamp(1.1rem, 2.8vw, 2rem); flex-shrink: 0;">
+                    遊戲展的 B2B 洽談<br>
+                    <span style="color: var(--primary-brown);">缺乏系統</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: clamp(0.4rem, 1.2vw, 0.8rem); flex: 1; min-height: 0; overflow: hidden; justify-content: center;">
+                    <div class="g8-card reveal stagger-1">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--peach-accent); border: var(--border); border-radius: 12px; width: clamp(36px,5vw,48px); height: clamp(36px,5vw,48px); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 16px; height: 16px; border: 3px solid var(--primary-brown); position: relative;">
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 6px; height: 6px; background: var(--primary-brown);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">廠商難以事先篩選洽談對象</div>
+                                <div class="body-text" style="font-size: var(--small-size); margin-top: 0.25rem;">不清楚誰會出席、誰值得優先接觸，現場仰賴口耳相傳或碰運氣</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-2">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--peach-accent); border: var(--border); border-radius: 12px; width: clamp(36px,5vw,48px); height: clamp(36px,5vw,48px); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 14px; height: 14px; border: 3px solid var(--primary-brown);"></div>
+                            </div>
+                            <div>
+                                <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">現場配對隨機，時間浪費嚴重</div>
+                                <div class="body-text" style="font-size: var(--small-size); margin-top: 0.25rem;">缺乏排程工具，會面時間衝突、重複約定或爽約屢見不鮮</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-3">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--peach-accent); border: var(--border); border-radius: 12px; width: clamp(36px,5vw,48px); height: clamp(36px,5vw,48px); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 14px; height: 3px; background: var(--primary-brown);"></div>
+                            </div>
+                            <div>
+                                <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">會後追蹤困難，商機流失</div>
+                                <div class="body-text" style="font-size: var(--small-size); margin-top: 0.25rem;">名片、筆記分散各處，沒有系統化記錄，後續跟進率極低</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-4">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: var(--primary-brown); border: var(--border); border-radius: 12px; width: clamp(36px,5vw,48px); height: clamp(36px,5vw,48px); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 14px; height: 14px; background: var(--peach-accent);"></div>
+                            </div>
+                            <div>
+                                <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">主辦方缺乏數據洞察</div>
+                                <div class="body-text" style="font-size: var(--small-size); margin-top: 0.25rem;">無法追蹤媒合率、熱門廠商、或衡量 B2B 區域的實際效益</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 03 — 解決方案
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="2" aria-label="解決方案">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">解決方案</div>
+                </div>
+                <div class="slide-badge">03 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div style="display: flex; align-items: flex-end; gap: clamp(0.5rem, 2vw, 1.5rem); flex-shrink: 0;">
+                    <div class="section-heading reveal" style="max-width: 600px; line-height: 1.05;">
+                        為 G-EIGHT 量身打造<br>的線上商務媒合平台
+                    </div>
+                    <div style="flex: 1; display: flex; justify-content: flex-end; align-items: flex-end; padding-bottom: 0.3rem;">
+                        <div class="deco-slash reveal" style="font-size: clamp(2rem, 5vw, 4rem);">//</div>
+                    </div>
+                </div>
+
+                <div class="two-col" style="flex: 1;">
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.5rem, 1.2vw, 0.75rem);">
+                        <div class="g8-card reveal stagger-1" style="flex: 1;">
+                            <div class="label-text" style="color: var(--primary-brown); margin-bottom: 0.4rem;">展前開放</div>
+                            <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">展前 2-3 個月開放</div>
+                            <div class="body-text" style="font-size: var(--small-size); margin-top: 0.3rem;">廠商提前瀏覽、篩選、預約會議。帶著行程表進場，不再碰運氣</div>
+                        </div>
+                        <div class="g8-card reveal stagger-2" style="flex: 1;">
+                            <div class="label-text" style="color: var(--primary-brown); margin-bottom: 0.4rem;">雙模式</div>
+                            <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">實體 + 線上視訊</div>
+                            <div class="body-text" style="font-size: var(--small-size); margin-top: 0.3rem;">現場桌位洽談或自動產生 Google Meet 連結，跨國廠商也能輕鬆參與</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.5rem, 1.2vw, 0.75rem);">
+                        <div class="highlight-box reveal stagger-3" style="flex: 1;">
+                            <div class="label-text" style="color: var(--primary-brown); margin-bottom: 0.4rem;">核心理念</div>
+                            <div class="sub-heading" style="font-size: clamp(1rem, 2.2vw, 1.35rem);">從「碰運氣」<br>到「帶著行程表進場」</div>
+                        </div>
+                        <div class="g8-card reveal stagger-4" style="flex: 1;">
+                            <div class="label-text" style="color: var(--primary-brown); margin-bottom: 0.4rem;">G-EIGHT 品牌整合</div>
+                            <div class="sub-heading" style="font-size: clamp(0.85rem, 1.8vw, 1.1rem);">非白牌，完全客製</div>
+                            <div class="body-text" style="font-size: var(--small-size); margin-top: 0.3rem;">視覺、流程、數據全面整合 G-EIGHT 品牌，可迭代、可擴充</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 04 — 目標用戶
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="3" aria-label="目標用戶">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">目標用戶</div>
+                </div>
+                <div class="slide-badge">04 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal">誰會使用這套系統？</div>
+
+                <div class="two-col" style="flex: 1; align-items: stretch;">
+                    <!-- Column 1: Exhibitors -->
+                    <div class="g8-card reveal stagger-1" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="background: var(--primary-brown); width: 40px; height: 40px; border: var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px;">
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                </div>
+                            </div>
+                            <div class="sub-heading" style="font-size: clamp(0.9rem, 2vw, 1.2rem);">參展廠商</div>
+                        </div>
+                        <div class="label-text" style="color: var(--primary-brown);">獨立遊戲開發者為主</div>
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">建立公司與遊戲作品的完整 Profile</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">設定開放洽談的時段與偏好</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">接受業界人士的會議邀請</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">展示「我能提供的」與「我在尋找的」</div>
+                            </div>
+                        </div>
+                        <div class="highlight-box" style="margin-top: auto; padding: 0.5rem 0.75rem;">
+                            <div style="font-family: var(--font-heading); font-weight: 900; font-size: clamp(1rem, 2.5vw, 1.5rem); color: var(--primary-brown);">500+</div>
+                            <div class="label-text" style="color: var(--text-secondary); font-size: var(--small-size);">預估參展廠商，每家 2-3 人登入</div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Industry Professionals -->
+                    <div class="g8-card reveal stagger-2" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="background: var(--navy-dark); width: 40px; height: 40px; border: var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;">
+                                    <div style="width: 6px; height: 6px; background: var(--peach-accent);"></div>
+                                    <div style="width: 6px; height: 6px; background: transparent;"></div>
+                                    <div style="width: 6px; height: 6px; background: var(--peach-accent);"></div>
+                                    <div style="width: 6px; height: 6px; background: transparent;"></div>
+                                    <div style="width: 6px; height: 6px; background: var(--peach-accent);"></div>
+                                    <div style="width: 6px; height: 6px; background: transparent;"></div>
+                                    <div style="width: 6px; height: 6px; background: var(--peach-accent);"></div>
+                                    <div style="width: 6px; height: 6px; background: transparent;"></div>
+                                    <div style="width: 6px; height: 6px; background: var(--peach-accent);"></div>
+                                </div>
+                            </div>
+                            <div class="sub-heading" style="font-size: clamp(0.9rem, 2vw, 1.2rem);">業界人士</div>
+                        </div>
+                        <div class="label-text" style="color: var(--primary-brown);">發行商 / 投資人 / 服務商</div>
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">瀏覽所有參展作品與廠商目錄</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">主動發起會議邀請給有興趣的廠商</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">依需求標籤精準篩選</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div class="body-text" style="font-size: var(--small-size);">跨國（台 / 日 / 韓）均可遠端參與</div>
+                            </div>
+                        </div>
+                        <div class="g8-card-navy" style="margin-top: auto; padding: 0.5rem 0.75rem; border-radius: 16px;">
+                            <div style="font-family: var(--font-heading); font-weight: 900; font-size: clamp(1rem, 2.5vw, 1.5rem); color: var(--peach-accent);">180+</div>
+                            <div class="label-text" style="color: rgba(255,255,255,0.7); font-size: var(--small-size);">參展作品，第四屆規模持續擴大</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 05 — 核心功能：身份與目錄
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="4" aria-label="核心功能 - 身份與目錄">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">核心功能 01</div>
+                    <div class="label-text" style="opacity: 0.6;">身份與目錄</div>
+                </div>
+                <div class="slide-badge">05 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="max-width: 650px;">
+                    讓對的人，找到對的人
+                </div>
+
+                <div class="feature-grid reveal stagger-1" style="flex: 1;">
+                    <div class="feature-block">
+                        <div class="feature-block-accent"></div>
+                        <div class="feature-title">多層級 Profile</div>
+                        <div class="feature-desc">個人帳號 / 公司介紹 / 遊戲作品展示<br>三層結構，完整呈現身份</div>
+                        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.4rem;">
+                            <span class="pill-tag">個人</span>
+                            <span class="pill-tag">公司</span>
+                            <span class="pill-tag">作品</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-block-accent" style="background: var(--primary-brown);"></div>
+                        <div class="feature-title">需求標籤系統</div>
+                        <div class="feature-desc">明確標示「我能提供的」與「我在尋找的」，雙向媒合更精準</div>
+                        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.4rem;">
+                            <span class="pill-tag pill-tag-dark" style="font-size: 0.65rem;">發行合作</span>
+                            <span class="pill-tag pill-tag-dark" style="font-size: 0.65rem;">投資</span>
+                            <span class="pill-tag" style="font-size: 0.65rem;">本地化</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-block-accent" style="background: var(--navy-dark);"></div>
+                        <div class="feature-title">分級存取控管</div>
+                        <div class="feature-desc">持有參展資格才能被列入媒合清單，防止無效接觸，保障名單品質</div>
+                        <div style="margin-top: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background: var(--primary-brown); border: 2px solid black;"></div>
+                            <span style="font-size: var(--small-size); color: var(--text-secondary);">主辦方審核通過後開放</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-block-accent" style="background: var(--peach-accent); border-top: none;"></div>
+                        <div class="feature-title">智慧目錄搜尋</div>
+                        <div class="feature-desc">依遊戲類型、需求、國籍多維篩選，快速定位目標洽談對象</div>
+                        <div style="margin-top: 0.4rem; display: flex; gap: 0.25rem;">
+                            <div style="height: 6px; width: 30%; background: var(--primary-brown); border-radius: 3px;"></div>
+                            <div style="height: 6px; width: 50%; background: var(--peach-accent); border: 1px solid black; border-radius: 3px;"></div>
+                            <div style="height: 6px; width: 20%; background: var(--navy-dark); border-radius: 3px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 06 — 核心功能：排程引擎
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="5" aria-label="核心功能 - 排程引擎">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner" style="background: var(--primary-brown);">核心功能 02 // 最重要</div>
+                </div>
+                <div class="slide-badge">06 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div style="display: flex; align-items: flex-start; gap: clamp(0.75rem, 2vw, 1.5rem); flex-shrink: 0;">
+                    <div class="section-heading reveal" style="max-width: 500px;">排程引擎</div>
+                    <div class="highlight-box reveal stagger-1" style="flex: 1; padding: 0.5rem 0.75rem; align-self: flex-end;">
+                        <div class="label-text" style="font-size: var(--small-size);">核心差異化 — 防衝突 · 雙模式 · 自動化</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(0.5rem, 1.5vw, 1rem); flex: 1;">
+                    <div class="g8-card reveal stagger-1" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: var(--primary-brown);"></div>
+                            <div class="feature-title">可視化時段管理</div>
+                        </div>
+                        <div class="body-text" style="font-size: var(--small-size);">行事曆介面設定可洽談時段，支援時區換算（台 / 日 / 韓），避免跨國誤約</div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-2" style="display: flex; flex-direction: column; gap: 0.5rem; border-color: var(--primary-brown);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: var(--primary-brown);"></div>
+                            <div class="feature-title">自動衝突偵測</div>
+                        </div>
+                        <div class="body-text" style="font-size: var(--small-size);">即時檢查雙方時間衝突 + 場地佔用，資料庫層級鎖定防止併發預約</div>
+                        <div class="label-text" style="color: var(--primary-brown); font-size: var(--small-size);">Database-level Locking</div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-3" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: var(--navy-dark);"></div>
+                            <div class="feature-title">實體桌位媒合</div>
+                        </div>
+                        <div class="body-text" style="font-size: var(--small-size);">自動配對展場會議空間，桌位即時顯示佔用狀態，主辦方可彈性設定容量</div>
+                    </div>
+
+                    <div class="g8-card-navy reveal stagger-4" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                            <div class="feature-title" style="color: var(--text-on-dark);">線上視訊自動化</div>
+                        </div>
+                        <div class="body-text" style="color: rgba(255,255,255,0.75); font-size: var(--small-size);">確認會議後自動產生 Google Meet 連結，直接推送至雙方 Google / Outlook 行事曆</div>
+                        <div style="display: flex; gap: 0.35rem; margin-top: auto;">
+                            <span style="background: rgba(244,214,189,0.2); border: 1px solid rgba(244,214,189,0.5); border-radius: 20px; padding: 0.15em 0.6em; font-family: var(--font-heading); font-weight: 700; font-size: var(--small-size); color: var(--peach-accent);">Google Meet</span>
+                            <span style="background: rgba(244,214,189,0.2); border: 1px solid rgba(244,214,189,0.5); border-radius: 20px; padding: 0.15em 0.6em; font-family: var(--font-heading); font-weight: 700; font-size: var(--small-size); color: var(--peach-accent);">Cal Sync</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 07 — 核心功能：邀請與通知
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="6" aria-label="核心功能 - 邀請與通知">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">核心功能 03</div>
+                    <div class="label-text" style="opacity: 0.6;">邀請與通知</div>
+                </div>
+                <div class="slide-badge">07 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal">從邀請到會議，全程自動化</div>
+
+                <!-- Flow diagram -->
+                <div class="g8-card reveal stagger-1" style="flex-shrink: 0;">
+                    <div style="display: flex; align-items: center; gap: clamp(0.4rem, 1.5vw, 1rem); overflow-x: auto; padding-bottom: 0.25rem;">
+                        <div style="text-align: center; flex-shrink: 0; min-width: 80px;">
+                            <div style="width: 40px; height: 40px; background: var(--peach-accent); border: var(--border); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 16px; height: 12px; border: 2.5px solid var(--primary-brown); border-radius: 2px;"></div>
+                            </div>
+                            <div class="label-text" style="margin-top: 0.35rem; font-size: 0.6rem;">發送邀請</div>
+                        </div>
+                        <div style="flex: 1; height: 3px; background: var(--primary-brown); min-width: 20px;"></div>
+                        <div style="text-align: center; flex-shrink: 0; min-width: 80px;">
+                            <div style="width: 40px; height: 40px; background: var(--peach-accent); border: var(--border); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 12px; height: 12px; border: 2.5px solid var(--primary-brown); border-radius: 50%;"></div>
+                            </div>
+                            <div class="label-text" style="margin-top: 0.35rem; font-size: 0.6rem;">等待確認</div>
+                        </div>
+                        <div style="flex: 1; height: 3px; background: var(--primary-brown); min-width: 20px;"></div>
+                        <div style="text-align: center; flex-shrink: 0; min-width: 80px;">
+                            <div style="width: 40px; height: 40px; background: var(--primary-brown); border: var(--border); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 16px; height: 10px; border-left: 2.5px solid white; border-bottom: 2.5px solid white; transform: rotate(-45deg) translateY(-2px);"></div>
+                            </div>
+                            <div class="label-text" style="margin-top: 0.35rem; font-size: 0.6rem;">確認成立</div>
+                        </div>
+                        <div style="flex: 1; height: 3px; background: var(--primary-brown); min-width: 20px;"></div>
+                        <div style="text-align: center; flex-shrink: 0; min-width: 80px;">
+                            <div style="width: 40px; height: 40px; background: var(--navy-dark); border: var(--border); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <div style="display: flex; flex-direction: column; gap: 3px;">
+                                    <div style="width: 14px; height: 2.5px; background: var(--peach-accent);"></div>
+                                    <div style="width: 14px; height: 2.5px; background: var(--peach-accent);"></div>
+                                    <div style="width: 9px; height: 2.5px; background: var(--peach-accent);"></div>
+                                </div>
+                            </div>
+                            <div class="label-text" style="margin-top: 0.35rem; font-size: 0.6rem;">寫入行事曆</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(0.5rem, 1.5vw, 1rem); flex: 1;">
+                    <div class="g8-card reveal stagger-2" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="feature-title">多管道提醒</div>
+                        <div class="body-text" style="font-size: var(--small-size);">Email 通知 + Web Push 推播，展前 24h / 1h 自動提醒雙方</div>
+                        <div style="display: flex; gap: 0.35rem; margin-top: auto;">
+                            <span class="pill-tag" style="font-size: 0.6rem;">Email</span>
+                            <span class="pill-tag" style="font-size: 0.6rem;">Push</span>
+                        </div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-3" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="feature-title">展前訊息交流</div>
+                        <div class="body-text" style="font-size: var(--small-size);">會議確認後雙方可事先溝通，附上作品簡報、Demo 連結</div>
+                        <div style="display: flex; gap: 0.35rem; margin-top: auto;">
+                            <span class="pill-tag" style="font-size: 0.6rem;">Message</span>
+                            <span class="pill-tag" style="font-size: 0.6rem;">附件</span>
+                        </div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-4" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="feature-title">行程總覽</div>
+                        <div class="body-text" style="font-size: var(--small-size);">個人行程頁面一次看所有已確認會議，可匯出 PDF / ICS 格式</div>
+                        <div style="display: flex; gap: 0.35rem; margin-top: auto;">
+                            <span class="pill-tag" style="font-size: 0.6rem;">PDF</span>
+                            <span class="pill-tag" style="font-size: 0.6rem;">ICS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 08 — 核心功能：主辦方後台
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="7" aria-label="主辦方後台">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">核心功能 04</div>
+                    <div class="label-text" style="opacity: 0.6;">主辦方後台</div>
+                </div>
+                <div class="slide-badge">08 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div style="display: flex; align-items: flex-end; gap: 1rem; flex-shrink: 0;">
+                    <div class="section-heading reveal">主辦方完全掌握全局</div>
+                </div>
+
+                <div class="stat-row reveal stagger-1" style="flex-shrink: 0;">
+                    <div class="stat-block">
+                        <div class="stat-number">即時</div>
+                        <div class="stat-label">數據儀表板</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number" style="font-size: clamp(1rem, 2.5vw, 1.8rem);">媒合率</div>
+                        <div class="stat-label">自動統計</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number">CRM</div>
+                        <div class="stat-label">數據匯出</div>
+                    </div>
+                </div>
+
+                <div class="two-col" style="flex: 1;">
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.4rem, 1vw, 0.75rem);">
+                        <div class="g8-card reveal stagger-2" style="flex: 1;">
+                            <div class="feature-title">廠商 Profile 審核</div>
+                            <div class="body-text" style="font-size: var(--small-size); margin-top: 0.3rem;">逐一審核申請入駐的廠商資料，確保媒合名單品質與真實性</div>
+                        </div>
+                        <div class="g8-card reveal stagger-3" style="flex: 1;">
+                            <div class="feature-title">會議空間管理</div>
+                            <div class="body-text" style="font-size: var(--small-size); margin-top: 0.3rem;">設定桌位數量、時段、容量規則，即時查看各桌使用率</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.4rem, 1vw, 0.75rem);">
+                        <div class="highlight-box reveal stagger-4" style="flex: 1;">
+                            <div class="feature-title" style="margin-bottom: 0.4rem;">儀表板數據項目</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+                                <div class="bullet-item">
+                                    <div class="bullet-marker"></div>
+                                    <div style="font-size: var(--small-size);">總會議數 / 確認率 / 媒合率</div>
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-marker"></div>
+                                    <div style="font-size: var(--small-size);">熱門廠商排行</div>
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-marker"></div>
+                                    <div style="font-size: var(--small-size);">即時報名 / 登入數</div>
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-marker"></div>
+                                    <div style="font-size: var(--small-size);">匯出 Excel / PDF 報表</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 09 — AI 智慧推薦
+         ============================================================ -->
+    <section class="slide slide-navy" data-slide="8" aria-label="AI 智慧推薦">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner" style="background: var(--peach-accent); color: var(--text-primary); border-color: var(--border-black);">AI 加值功能</div>
+                    <div class="label-text" style="color: rgba(255,255,255,0.6);">智慧推薦</div>
+                </div>
+                <div class="slide-badge" style="color: rgba(255,255,255,0.5);">09 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="color: var(--text-on-dark); max-width: 700px; font-size: clamp(1.1rem, 2.8vw, 2rem); flex-shrink: 0;">
+                    讓 AI 主動找出<br>
+                    <span style="color: var(--peach-accent);">潛在商業夥伴</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 2vw, 1.5rem); flex: 1; min-height: 0; overflow: hidden;">
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.5rem, 1.2vw, 0.75rem);">
+                        <div class="arch-block reveal stagger-1">
+                            <div class="arch-label">工作原理</div>
+                            <div class="arch-value">根據公司介紹、需求標籤、過往互動，透過 <span class="tech-tag">Claude API</span> 計算媒合相容度分數</div>
+                        </div>
+                        <div class="arch-block reveal stagger-2">
+                            <div class="arch-label">為你推薦</div>
+                            <div class="arch-value">登入後首頁主動推播前 5-10 名高相容度的潛在洽談對象</div>
+                        </div>
+                        <div class="arch-block reveal stagger-3">
+                            <div class="arch-label">推薦理由</div>
+                            <div class="arch-value">每筆推薦附上一句話說明「為什麼推薦你們認識」，提高接受率</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: clamp(0.5rem, 1.2vw, 0.75rem);">
+                        <div style="background: rgba(244,214,189,0.1); border: 2px solid var(--peach-accent); border-radius: var(--border-radius-card); padding: clamp(0.75rem, 2vw, 1.2rem); flex: 1; display: flex; flex-direction: column; gap: 0.75rem;" class="reveal stagger-2">
+                            <div style="font-family: var(--font-heading); font-weight: 900; font-size: clamp(0.8rem, 2vw, 1.1rem); color: var(--peach-accent); text-transform: uppercase; letter-spacing: 0.08em;">差異化優勢</div>
+                            <div style="font-family: var(--font-body); font-size: var(--body-size); color: var(--text-on-dark); line-height: 1.6;">MeetToMatch 等主要競品<br><strong style="color: var(--peach-accent);">目前缺乏此功能</strong></div>
+                            <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">主動推薦，降低搜尋門檻</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">提升媒合率與展商滿意度</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                                    <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">可成為 G-EIGHT 品牌亮點</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 10 — 技術架構
+         ============================================================ -->
+    <section class="slide slide-navy" data-slide="9" aria-label="技術架構">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner" style="background: transparent; border-color: rgba(244,214,189,0.5); color: var(--peach-accent);">技術架構</div>
+                </div>
+                <div class="slide-badge" style="color: rgba(255,255,255,0.5);">10 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="color: var(--text-on-dark);">
+                    現代化 · 可靠 · 可擴充
+                </div>
+
+                <div class="arch-stack reveal stagger-1" style="flex: 1; justify-content: center;">
+                    <div class="arch-row">
+                        <div class="arch-block">
+                            <div class="arch-label">Frontend</div>
+                            <div class="arch-value">
+                                <span class="tech-tag">Next.js</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                                <span class="tech-tag">Shadcn/UI</span>
+                            </div>
+                        </div>
+                        <div class="arch-block">
+                            <div class="arch-label">Backend / Database</div>
+                            <div class="arch-value">
+                                <span class="tech-tag">Supabase</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Row Level Security</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arch-row">
+                        <div class="arch-block">
+                            <div class="arch-label">Automation</div>
+                            <div class="arch-value">
+                                <span class="tech-tag">n8n</span>
+                                <span class="tech-tag">Email Notifications</span>
+                                <span class="tech-tag">CRM Sync</span>
+                            </div>
+                        </div>
+                        <div class="arch-block">
+                            <div class="arch-label">AI Layer</div>
+                            <div class="arch-value">
+                                <span class="tech-tag">Claude API</span>
+                                <span class="tech-tag">Smart Matching</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arch-row">
+                        <div class="arch-block arch-block-full">
+                            <div class="arch-label">Calendar Integration</div>
+                            <div class="arch-value">
+                                <span class="tech-tag">Google Calendar</span>
+                                <span class="tech-tag">Outlook Calendar</span>
+                                <span class="tech-tag">Google Meet</span>
+                                <span class="tech-tag">ICS Export</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g8-card-navy reveal stagger-3" style="border-color: rgba(244,214,189,0.4); background: rgba(244,214,189,0.08); border-radius: 20px; padding: 0.6rem 1rem; flex-shrink: 0;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: #4ade80;"></div>
+                            <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">Supabase RLS 確保資料隔離</span>
+                        </div>
+                        <div style="color: rgba(255,255,255,0.3);">|</div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: #60a5fa;"></div>
+                            <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">n8n 低代碼自動化，好維護</span>
+                        </div>
+                        <div style="color: rgba(255,255,255,0.3);">|</div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 8px; height: 8px; background: var(--peach-accent);"></div>
+                            <span style="font-size: var(--small-size); color: rgba(255,255,255,0.8);">Next.js SSR 最佳化 SEO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 11 — 競品對比
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="10" aria-label="競品對比">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">競品對比</div>
+                </div>
+                <div class="slide-badge">11 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="font-size: clamp(1rem, 3vw, 2rem);">我們在哪裡最突出？</div>
+
+                <div class="reveal stagger-1" style="flex: 1; overflow: hidden; border: var(--border); border-radius: var(--border-radius-card); background: white;">
+                    <table class="comp-table" style="width: 100%; height: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="border-radius: 26px 0 0 0; width: 28%;">功能</th>
+                                <th style="background: var(--primary-brown); color: var(--text-on-dark);">G8 媒合系統</th>
+                                <th>MeetToMatch</th>
+                                <th>Grip</th>
+                                <th style="border-radius: 0 26px 0 0;">b2match</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AI 智慧推薦</td>
+                                <td class="highlight-col">
+                                    <div class="check-icon" style="margin: 0 auto;"></div>
+                                </td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                            </tr>
+                            <tr>
+                                <td>G8 品牌整合</td>
+                                <td class="highlight-col">
+                                    <div class="check-icon" style="margin: 0 auto;"></div>
+                                </td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                            </tr>
+                            <tr>
+                                <td>主辦方數據後台</td>
+                                <td class="highlight-col">
+                                    <div class="check-icon" style="margin: 0 auto;"></div>
+                                </td>
+                                <td style="font-size: 0.7rem; color: #999;">開發中</td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                            </tr>
+                            <tr>
+                                <td>實體 + 線上雙模</td>
+                                <td class="highlight-col">
+                                    <div class="check-icon" style="margin: 0 auto;"></div>
+                                </td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                            </tr>
+                            <tr>
+                                <td>客製化程度</td>
+                                <td class="highlight-col" style="font-size: 0.7rem; font-weight: 700; color: var(--primary-brown);">完全客製</td>
+                                <td style="font-size: 0.7rem; color: #666;">白牌</td>
+                                <td style="font-size: 0.7rem; color: #666;">白牌</td>
+                                <td style="font-size: 0.7rem; color: #666;">白牌</td>
+                            </tr>
+                            <tr>
+                                <td style="border-radius: 0 0 0 8px;">跨活動 CRM</td>
+                                <td class="highlight-col" style="font-size: 0.7rem;">規劃中</td>
+                                <td><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                                <td><div class="check-icon" style="margin: 0 auto;"></div></td>
+                                <td style="border-radius: 0 0 8px 0;"><div class="cross-icon" style="margin: 0 auto;">✕</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 12 — 實作時程
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="11" aria-label="實作時程">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">實作時程</div>
+                </div>
+                <div class="slide-badge">12 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="font-size: clamp(1rem, 2.5vw, 1.75rem);">
+                    4 個月，從零到展前上線
+                </div>
+
+                <div class="timeline reveal stagger-1">
+                    <div class="timeline-phase phase-1">
+                        <div class="phase-number">01</div>
+                        <div class="phase-period">Month 1-2</div>
+                        <div class="phase-title">基礎建設</div>
+                        <ul class="phase-items">
+                            <li>Schema 設計 + ERD</li>
+                            <li>核心排程引擎</li>
+                            <li>用戶認證系統</li>
+                            <li>基本 UI 框架</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-phase phase-2">
+                        <div class="phase-number">02</div>
+                        <div class="phase-period">Month 2-3</div>
+                        <div class="phase-title">功能擴充</div>
+                        <ul class="phase-items">
+                            <li>通知系統 (n8n)</li>
+                            <li>行事曆同步</li>
+                            <li>Google Meet 整合</li>
+                            <li>AI 推薦功能</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-phase phase-3">
+                        <div class="phase-number">03</div>
+                        <div class="phase-period">Month 3-4</div>
+                        <div class="phase-title">後台 + 優化</div>
+                        <ul class="phase-items">
+                            <li>主辦方後台</li>
+                            <li>數據儀表板</li>
+                            <li>壓力測試</li>
+                            <li>效能優化</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-phase phase-4">
+                        <div class="phase-number">04</div>
+                        <div class="phase-period">展前 1 個月</div>
+                        <div class="phase-title">上線準備</div>
+                        <ul class="phase-items">
+                            <li>Beta 測試邀測</li>
+                            <li>廠商資料入駐</li>
+                            <li>客服文件</li>
+                            <li>最終調整上線</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 13 — 為什麼是現在
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="12" aria-label="為什麼是現在">
+        <div class="slide-inner">
+            <div class="slide-header reveal">
+                <div class="slide-header-left">
+                    <div class="section-banner">為什麼是現在</div>
+                </div>
+                <div class="slide-badge">13 //</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="section-heading reveal" style="max-width: 650px; line-height: 1.05; font-size: clamp(1.1rem, 2.8vw, 2rem); flex-shrink: 0;">
+                    G-EIGHT 第四屆，<br>
+                    <span style="color: var(--primary-brown);">規模已超越</span><br>
+                    現有工具
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(0.5rem, 1.5vw, 1rem); flex: 1; min-height: 0; overflow: hidden; align-content: start;">
+                    <div class="g8-card reveal stagger-1" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                        <div class="stat-number" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">第四屆</div>
+                        <div class="stat-label">G-EIGHT 已邁入第四年，<br>規模持續擴大、品牌積累深厚</div>
+                    </div>
+
+                    <div class="g8-card reveal stagger-2" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                        <div class="stat-number" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">180+</div>
+                        <div class="stat-label">參展作品，跨國廠商<br>（台 / 日 / 韓）比例提升中</div>
+                    </div>
+
+                    <div class="g8-card-navy reveal stagger-3" style="display: flex; flex-direction: column; gap: 0.4rem;">
+                        <div style="font-family: var(--font-heading); font-weight: 900; font-size: clamp(1.2rem, 3vw, 2rem); color: var(--peach-accent); line-height: 1;">B2B</div>
+                        <div style="font-size: var(--small-size); color: rgba(255,255,255,0.75); line-height: 1.4;">商務需求已超越「現場碰面」能處理的範圍</div>
+                    </div>
+
+                    <div class="highlight-box reveal stagger-4" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.4rem;">
+                        <div class="feature-title">自建系統 vs 外包白牌</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div style="font-size: var(--small-size);">完全掌控用戶數據，不受第三方平台限制</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div style="font-size: var(--small-size);">品牌視覺完全一致，不出現其他 logo</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-marker"></div>
+                                <div style="font-size: var(--small-size);">可跨屆迭代，建立長期廠商關係資料庫</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 14 — 下一步 / CTA
+         ============================================================ -->
+    <section class="slide slide-standard" data-slide="13" aria-label="下一步">
+        <div class="slide-inner" style="justify-content: center;">
+
+            <!-- Decorative background -->
+            <div style="position: absolute; right: 0; bottom: 0; width: 40%; height: 60%; overflow: hidden; pointer-events: none; opacity: 0.12;" aria-hidden="true">
+                <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; padding: 1rem;">
+                    <div style="width: 100%; aspect-ratio: 1; background: var(--primary-brown);"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: transparent;"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: var(--primary-brown);"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: var(--primary-brown);"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: transparent;"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: var(--primary-brown);"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: transparent;"></div>
+                    <div style="width: 100%; aspect-ratio: 1; background: var(--primary-brown);"></div>
+                </div>
+            </div>
+
+            <div style="max-width: min(85vw, 800px); position: relative; z-index: 2;">
+                <div class="title-eyebrow reveal" style="margin-bottom: 0.5rem;">下一步 // Next Steps</div>
+
+                <div class="reveal" style="margin-bottom: clamp(0.75rem, 2vw, 1.25rem);">
+                    <div class="display-heading" style="font-size: clamp(2rem, 7vw, 5.5rem); line-height: 1;">
+                        Let's<br>Build It
+                        <span style="color: var(--primary-brown);"> //</span>
+                    </div>
+                </div>
+
+                <div class="g8-card reveal stagger-1" style="max-width: 560px; margin-bottom: clamp(0.75rem, 2vw, 1.25rem);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <div style="width: 8px; height: 8px; background: var(--primary-brown);"></div>
+                                <div class="feature-title" style="font-size: clamp(0.7rem, 1.4vw, 0.85rem);">確認 MVP 功能範圍</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <div style="width: 8px; height: 8px; background: var(--primary-brown);"></div>
+                                <div class="feature-title" style="font-size: clamp(0.7rem, 1.4vw, 0.85rem);">定義資料庫 Schema</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <div style="width: 8px; height: 8px; background: var(--navy-dark);"></div>
+                                <div class="feature-title" style="font-size: clamp(0.7rem, 1.4vw, 0.85rem);">啟動第一階段開發</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <div style="width: 8px; height: 8px; background: var(--navy-dark);"></div>
+                                <div class="feature-title" style="font-size: clamp(0.7rem, 1.4vw, 0.85rem);">定期回報進度</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;" class="reveal stagger-2">
+                    <div class="cta-button">開始討論 //</div>
+                    <div class="title-date-pill">G-EIGHT 2025 // 12.12 - 12.14</div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div style="position: absolute; bottom: clamp(1rem, 3vw, 2rem); left: var(--slide-padding); right: var(--slide-padding);">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="peach-bar" style="flex: 1;"></div>
+                    <div class="label-text" style="color: var(--primary-brown); opacity: 0.6; white-space: nowrap; font-size: var(--small-size);">14 //</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           G-EIGHT Matchmaking Proposal
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.totalSlides = this.slides.length;
+                this.currentSlide = 0;
+                this.isScrolling = false;
+
+                this.init();
+            }
+
+            init() {
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupWheelNav();
+                this.setupProgressBar();
+                this.setupNavDots();
+
+                // Mark first slide visible immediately
+                this.slides[0].classList.add('visible');
+                this.updateProgress(0);
+            }
+
+            /* --- Intersection Observer --- */
+            setupIntersectionObserver() {
+                const options = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const idx = Array.from(this.slides).indexOf(entry.target);
+                            this.currentSlide = idx;
+                            this.updateProgress(idx);
+                            this.updateNavDots(idx);
+                        }
+                    });
+                }, options);
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            /* --- Progress Bar --- */
+            setupProgressBar() {
+                this.progressBar = document.getElementById('progressBar');
+            }
+
+            updateProgress(slideIndex) {
+                const progress = ((slideIndex + 1) / this.totalSlides) * 100;
+                if (this.progressBar) {
+                    this.progressBar.style.width = progress + '%';
+                }
+            }
+
+            /* --- Navigation Dots --- */
+            setupNavDots() {
+                const nav = document.getElementById('navDots');
+                if (!nav) return;
+
+                this.slides.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `前往第 ${i + 1} 張投影片`);
+                    dot.addEventListener('click', () => this.goToSlide(i));
+                    nav.appendChild(dot);
+                });
+            }
+
+            updateNavDots(slideIndex) {
+                const dots = document.querySelectorAll('.nav-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === slideIndex);
+                });
+            }
+
+            /* --- Keyboard Navigation --- */
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    switch (e.key) {
+                        case 'ArrowDown':
+                        case 'ArrowRight':
+                        case ' ':
+                            e.preventDefault();
+                            this.nextSlide();
+                            break;
+                        case 'ArrowUp':
+                        case 'ArrowLeft':
+                            e.preventDefault();
+                            this.prevSlide();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.goToSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.goToSlide(this.totalSlides - 1);
+                            break;
+                        case 'PageDown':
+                            e.preventDefault();
+                            this.nextSlide();
+                            break;
+                        case 'PageUp':
+                            e.preventDefault();
+                            this.prevSlide();
+                            break;
+                    }
+                });
+            }
+
+            /* --- Touch / Swipe Navigation --- */
+            setupTouchNav() {
+                let touchStartY = 0;
+                let touchStartX = 0;
+                const threshold = 50;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.touches[0].clientY;
+                    touchStartX = e.touches[0].clientX;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    const deltaY = touchStartY - e.changedTouches[0].clientY;
+                    const deltaX = touchStartX - e.changedTouches[0].clientX;
+
+                    if (Math.abs(deltaY) > Math.abs(deltaX)) {
+                        if (Math.abs(deltaY) > threshold) {
+                            if (deltaY > 0) this.nextSlide();
+                            else this.prevSlide();
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            /* --- Mouse Wheel Navigation --- */
+            setupWheelNav() {
+                let wheelTimeout = null;
+
+                document.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+
+                    if (wheelTimeout) return;
+
+                    if (e.deltaY > 30) {
+                        this.nextSlide();
+                    } else if (e.deltaY < -30) {
+                        this.prevSlide();
+                    }
+
+                    wheelTimeout = setTimeout(() => {
+                        wheelTimeout = null;
+                    }, 800);
+                }, { passive: false });
+            }
+
+            /* --- Navigation methods --- */
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                if (index < 0 || index >= this.totalSlides) return;
+                this.currentSlide = index;
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                this.updateNavDots(index);
+                this.updateProgress(index);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlidePresentation();
+        });
+    </script>
+</body>
+</html>
